@@ -17,6 +17,10 @@ export class ContactComponent implements OnInit {
     private contactService: ContactService
   ) { }
 
+  getInstagramLink(): string | null {
+    return this.contactService.getInstagramLink();
+  }
+
   ngOnInit(): void {
     this.initializeForm();
     this.contactInfo = this.contactService.getContactInfo();

@@ -66,7 +66,7 @@
   outline: none;
   transition: all 0.3s ease;
   background: rgba(255, 255, 255, 0.95);
-  color: #333;
+  color: var(--text-color);
 }
 
 .newsletter-form input::placeholder {

@@ -29,7 +29,7 @@
   padding: 40px;
   border-radius: 10px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  color: #333;
+  color: var(--text-color);
 }
 
 .contact-form-box h3,
@@ -49,7 +49,7 @@
 .form-group textarea {
   width: 100%;
   padding: 12px 15px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 5px;
   font-size: 1em;
   font-family: 'Poppins', sans-serif;
@@ -123,6 +123,15 @@
   font-size: 1.3em;
 }
 
+.contact-item svg {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+  fill: currentColor;
+}
+
 .contact-item p {
   margin: 5px 0;
   line-height: 1.6;
@@ -142,9 +151,11 @@
 
 .contact-buttons {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
   margin-top: 30px;
+  flex-wrap: wrap;
 }
 
 .contact-buttons .btn {
@@ -161,6 +172,15 @@
   font-weight: 600;
   text-decoration: none;
 }
+  .contact-buttons {
+    justify-content: flex-start;
+  }
+  
+  .contact-buttons .icon-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.05rem;
+  }
 
 .btn-whatsapp {
   background: #25d366;
@@ -183,6 +203,48 @@
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
 }
+
+.btn-instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: white;
+}
+
+.btn-instagram:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(204, 35, 102, 0.35);
+}
+
+/* Icon-only CTA buttons (compact) */
+.contact-buttons .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  font-size: 1.2rem;
+}
+
+.contact-buttons .icon-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: white;
+}
+
+.contact-buttons .icon-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+}
+
+/* Platform-specific colors for icons */
+.icon-whatsapp { background: #25d366; }
+.icon-email { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); }
+.icon-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -224,6 +286,12 @@
 
   .contact-buttons {
     gap: 10px;
+    /* keep CTAs in a single row on narrow tablets/phones */
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .contact-item {
@@ -285,5 +353,21 @@
     padding: 12px 15px;
     font-size: 0.9em;
     gap: 8px;
+  }
+
+  /* Force the icon CTAs into one horizontal line on very small screens */
+  .contact-buttons {
+    flex-direction: row;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .contact-buttons .icon-btn {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
   }
 }

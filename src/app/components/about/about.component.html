@@ -1,15 +1,22 @@
 <section id="about" class="about">
-  <div class="container">
-    <h2>About Leisure X Holidays</h2>
+  <div class="about-container">
+    <div class="about-header">
+      <h2>About Leisure X Holidays</h2>
+      <p class="about-subtitle">Your Trusted Travel Partner</p>
+    </div>
     <div class="about-content">
       <div class="about-text">
+        <h3>Who We Are</h3>
         <p>{{ aboutText1 }}</p>
         <p>{{ aboutText2 }}</p>
-        <ul class="about-features">
-          <li *ngFor="let feature of features">
-            <i class="fas fa-check"></i> {{ feature }}
-          </li>
-        </ul>
+        <div class="about-features-section">
+          <h4>Why Choose Us</h4>
+          <ul class="about-list">
+            <li *ngFor="let feature of features">
+              {{ feature }}
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

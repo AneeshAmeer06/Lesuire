@@ -1,7 +1,13 @@
 <nav class="navbar">
   <div class="navbar-container">
-    <div class="navbar-logo">{{ companyName }}</div>
-    
+    <div class="navbar-logo-container">
+      <a class="navbar-brand" aria-label="Home" href="/">
+        <img src="assets/WhatsApp%20Image%202025-12-21%20at%203.17.54%20AM.jpeg" onerror="this.onerror=null;this.src='assets/logo.png'" alt="{{ companyName }}" class="navbar-logo-img" />
+      </a>
+      <div class="navbar-logo-content">
+        <p class="navbar-tagline">Worry Less  Travel More</p>
+      </div>
+    </div>
     <!-- Desktop Menu -->
     <ul class="navbar-menu">
       <li *ngFor="let link of navLinks">

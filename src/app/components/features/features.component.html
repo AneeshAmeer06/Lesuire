@@ -6,8 +6,8 @@
     </div>
     <div class="features-grid">
       <div class="feature-card" #featureCard *ngFor="let feature of features">
-        <div class="feature-icon">
-          <i [ngClass]="feature.icon"></i>
+        <div class="feature-icon-wrapper" aria-hidden="true">
+          <div class="feature-icon" [innerHTML]="feature.iconSvg"></div>
         </div>
         <h3>{{ feature.title }}</h3>
         <p>{{ feature.description }}</p>

@@ -9,15 +9,16 @@
 }
 
 :root {
-  --primary-color: #1e5a96;
-  --secondary-color: #ff6b35;
-  --accent-color: #ffd700;
-  --dark-color: #1a1a1a;
-  --light-color: #f5f5f5;
-  --text-color: #333;
-  --border-color: #ddd;
+  /* Palette derived from project logo (blue → purple gradient) */
+  --primary-color: #667eea; /* vivid indigo */
+  --secondary-color: #764ba2; /* rich purple */
+  --accent-color: #9f7bff; /* light purple accent */
+  --dark-color: #1f2340; /* deep navy for text/contrasts */
+  --light-color: #f6f7fb; /* subtle off-white background */
+  --text-color: #222236; /* high-contrast text */
+  --border-color: rgba(102,126,234,0.12);
   --whatsapp-color: #25d366;
-  --transition: all 0.3s ease;
+  --transition: all 0.28s ease;
 }
 
 html {

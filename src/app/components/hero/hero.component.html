@@ -1,4 +1,9 @@
 <section id="home" class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="slide" *ngFor="let img of images; let i = index"
+         [class.active]="i === currentIndex"
+         [style.backgroundImage]="'url(' + img + ')'"></div>
+  </div>
   <div class="hero-content">
     <h2>{{ heroTitle }}</h2>
     <p>{{ heroSubtitle }}</p>

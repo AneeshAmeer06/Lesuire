@@ -14,6 +14,7 @@ export interface ContactInfo {
   emails: string[];
   address: string;
   whatsappNumber: string;
+  instagram?: string;
 }
 
 @Injectable({
@@ -22,10 +23,11 @@ export interface ContactInfo {
 export class ContactService {
 
   private contactInfo: ContactInfo = {
-    phones: ['+91 98765 43210', '+91 98765 43211'],
-    emails: ['info@leisurexholidays.com', 'support@leisurexholidays.com'],
-    address: '123 Tourism Street, Travel City, TC 400007, India',
-    whatsappNumber: '+91 98952 36817'
+    phones: ['+91 9895236817', '+91 7012507065'],
+    emails: ['nfo@leisurexholidays.com'],
+    address: 'Leisure X Holidays\nUpper Crest, Infopark Rd,\nKalappurakkal, Kakkanad,\nKochi, Kerala 682030',
+    whatsappNumber: '+91 9895236817',
+    instagram: '@leisure_x_holidays'
   };
 
   private messagesSubject = new BehaviorSubject<ContactMessage[]>([]);
@@ -63,6 +65,19 @@ export class ContactService {
   getWhatsAppLink(message?: string): string {
     const text = message || 'Hello Leisure X Holidays! I would like to know more about your packages.';
     return `https://wa.me/${this.contactInfo.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  }
+
+  getInstagramLink(): string | null {
+    if (!this.contactInfo.instagram) {
+      return null;
+    }
+    // Accept either full URL or handle (e.g. @leisurex)
+    const ig = this.contactInfo.instagram;
+    if (ig.startsWith('http')) {
+      return ig;
+    }
+    const handle = ig.replace(/^@/, '');
+    return `https://instagram.com/${handle}`;
   }
 
   getMailToLink(email?: string, subject?: string, body?: string): string {
