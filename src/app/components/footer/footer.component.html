@@ -1,0 +1,38 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div *ngFor="let section of footerSections" class="footer-section">
+        <h4>{{ section.title }}</h4>
+        <ul>
+          <li *ngFor="let link of section.links">
+            <a [href]="link.href" class="footer-link">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a *ngFor="let social of socialLinks" 
+             [href]="social.href"
+             [title]="social.label"
+             class="social-icon"
+             target="_blank"
+             rel="noopener noreferrer">
+            <i [ngClass]="social.icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-text">
+        <p>&copy; {{ currentYear }} Leisure X Holidays. All Rights Reserved.</p>
+        <p class="footer-tagline">Making Travel Dreams Come True</p>
+      </div>
+      <button class="scroll-to-top" (click)="scrollToTop()" title="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,174 @@
+{
+  "company": {
+    "name": "Leisure X Holidays",
+    "tagline": "Discover Your Next Adventure",
+    "description": "Your trusted partner in creating unforgettable travel experiences",
+    "logo": "Leisure X Holidays"
+  },
+  "contact": {
+    "phone": [
+      "+91 98765 43210",
+      "+91 98765 43211"
+    ],
+    "email": [
+      "info@leisurexholidays.com",
+      "support@leisurexholidays.com"
+    ],
+    "address": {
+      "street": "123 Tourism Street",
+      "city": "Travel City",
+      "state": "TC",
+      "zipCode": "400007",
+      "country": "India"
+    },
+    "whatsapp": "+919876543210",
+    "whatsappMessage": "Hello Leisure X Holidays! I would like to know more about your packages."
+  },
+  "colors": {
+    "primary": "#1e5a96",
+    "secondary": "#ff6b35",
+    "accent": "#ffd700",
+    "dark": "#1a1a1a",
+    "light": "#f5f5f5",
+    "text": "#333",
+    "border": "#ddd",
+    "whatsapp": "#25d366"
+  },
+  "packages": [
+    {
+      "id": 1,
+      "name": "Dubai Experience",
+      "duration": "5N / 6D",
+      "price": "₹29,999",
+      "description": "Explore the luxury and adventure of Dubai with premium accommodations and guided tours.",
+      "imageId": "YOUR_IMAGE_ID_1"
+    },
+    {
+      "id": 2,
+      "name": "Maldives Paradise",
+      "duration": "4N / 5D",
+      "price": "₹34,999",
+      "description": "Relax in turquoise waters and white sandy beaches of the Maldives.",
+      "imageId": "YOUR_IMAGE_ID_2"
+    },
+    {
+      "id": 3,
+      "name": "Kerala Backwaters",
+      "duration": "3N / 4D",
+      "price": "₹18,999",
+      "description": "Experience the serene beauty of Kerala's backwaters and houseboat journey.",
+      "imageId": "YOUR_IMAGE_ID_3"
+    },
+    {
+      "id": 4,
+      "name": "Bali Getaway",
+      "duration": "4N / 5D",
+      "price": "₹24,999",
+      "description": "Discover temples, rice terraces, and beautiful beaches in Bali.",
+      "imageId": "YOUR_IMAGE_ID_4"
+    },
+    {
+      "id": 5,
+      "name": "European Adventure",
+      "duration": "10N / 11D",
+      "price": "₹89,999",
+      "description": "Visit iconic European cities including Paris, Rome, and Barcelona.",
+      "imageId": "YOUR_IMAGE_ID_5"
+    },
+    {
+      "id": 6,
+      "name": "Thailand Bliss",
+      "duration": "4N / 5D",
+      "price": "₹22,999",
+      "description": "Experience the vibrant culture and stunning islands of Thailand.",
+      "imageId": "YOUR_IMAGE_ID_6"
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "alt": "Destination 1",
+      "imageId": "YOUR_GALLERY_ID_1"
+    },
+    {
+      "id": 2,
+      "alt": "Destination 2",
+      "imageId": "YOUR_GALLERY_ID_2"
+    },
+    {
+      "id": 3,
+      "alt": "Destination 3",
+      "imageId": "YOUR_GALLERY_ID_3"
+    },
+    {
+      "id": 4,
+      "alt": "Destination 4",
+      "imageId": "YOUR_GALLERY_ID_4"
+    },
+    {
+      "id": 5,
+      "alt": "Destination 5",
+      "imageId": "YOUR_GALLERY_ID_5"
+    },
+    {
+      "id": 6,
+      "alt": "Destination 6",
+      "imageId": "YOUR_GALLERY_ID_6"
+    }
+  ],
+  "social": {
+    "facebook": "https://facebook.com",
+    "instagram": "https://instagram.com",
+    "twitter": "https://twitter.com",
+    "youtube": "https://youtube.com"
+  },
+  "seo": {
+    "title": "Leisure X Holidays - Premium Tourism Agency",
+    "description": "Discover unforgettable travel experiences with Leisure X Holidays. International and domestic tour packages with best rates.",
+    "keywords": "travel agency, tour packages, holiday bookings, international tours, domestic tours",
+    "author": "Leisure X Holidays"
+  },
+  "features": {
+    "worldwideDestinations": "Explore exotic locations across the globe",
+    "bestRates": "Affordable packages without compromising quality",
+    "expertTeam": "Professional travel consultants at your service",
+    "customizable": "Tailor-made packages for your preferences"
+  },
+  "aboutText": "Welcome to Leisure X Holidays, your trusted partner in creating unforgettable travel experiences. With years of expertise in the tourism industry, we specialize in crafting customized tour packages tailored to your preferences and budget. Our mission is to make international and domestic travel accessible, affordable, and extraordinary for everyone.",
+  "navigationMenu": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "Packages",
+      "href": "#packages"
+    },
+    {
+      "label": "Gallery",
+      "href": "#gallery"
+    },
+    {
+      "label": "About Us",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "footerLinks": {
+    "quickLinks": [
+      {"label": "Home", "href": "#home"},
+      {"label": "Packages", "href": "#packages"},
+      {"label": "Gallery", "href": "#gallery"},
+      {"label": "Contact", "href": "#contact"}
+    ],
+    "services": [
+      {"label": "International Tours", "href": "#packages"},
+      {"label": "Domestic Tours", "href": "#packages"},
+      {"label": "Flight Booking", "href": "#contact"},
+      {"label": "Hotel Reservations", "href": "#contact"}
+    ]
+  }
+}

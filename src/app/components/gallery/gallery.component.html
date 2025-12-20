@@ -1,0 +1,95 @@
+<section id="gallery" class="gallery">
+  <div class="gallery-container">
+    <div class="gallery-header">
+      <h2>Our Travel Gallery</h2>
+      <p>Explore stunning moments from our adventures around the world</p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+      <div class="gallery-item" #galleryItem
+           *ngFor="let item of galleryItems; let i = index"
+           (mouseenter)="openImageOnHover(item, i)"
+           (mouseleave)="closeImageOnLeave()"
+           role="button"
+           tabindex="0">
+        <img [src]="item.imageId" 
+             [alt]="item.alt"
+             class="gallery-image"
+             (error)="handleImageError($event)">
+        <div class="gallery-overlay">
+          <div class="overlay-content">
+            <span class="zoom-icon">👁️</span>
+            <p>Hover to View</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Lightbox Modal -->
+  <div class="lightbox-modal" 
+       *ngIf="selectedItem"
+       (mouseenter)="cancelClose()"
+       (mouseleave)="closeImageOnLeave()"
+       [@fadeInOut]
+       (keydown)="onKeydown($event)"
+       tabindex="0">
+    
+    <!-- Close Button -->
+    <button class="lightbox-close" 
+            (click)="closeImage()"
+            aria-label="Close image">
+      ✕
+    </button>
+
+    <!-- Main Image Container -->
+    <div class="lightbox-container">
+      <img [src]="selectedItem.imageId" 
+           [alt]="selectedItem.alt"
+           class="lightbox-image"
+           (error)="handleImageError($event)">
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="lightbox-arrow prev-arrow" 
+            (click)="prevImage()"
+            [disabled]="selectedIndex === 0"
+            aria-label="Previous image">
+      ❮
+    </button>
+    <button class="lightbox-arrow next-arrow" 
+            (click)="nextImage()"
+            [disabled]="selectedIndex === galleryItems.length - 1"
+            aria-label="Next image">
+      ❯
+    </button>
+
+    <!-- Image Counter -->
+    <div class="lightbox-counter">
+      {{ selectedIndex + 1 }} / {{ galleryItems.length }}
+    </div>
+
+    <!-- Image Info -->
+    <div class="lightbox-info">
+      <p>{{ selectedItem.alt }}</p>
+    </div>
+
+    <!-- Thumbnail Navigation -->
+    <div class="lightbox-thumbnails">
+      <div class="thumbnail" 
+           *ngFor="let item of galleryItems; let i = index"
+           [class.active]="i === selectedIndex"
+           (mouseenter)="openImageOnHover(item, i)">
+        <img [src]="item.imageId" 
+             [alt]="item.alt"
+             (error)="handleImageError($event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="lightbox-backdrop" 
+       *ngIf="selectedItem"
+       (click)="closeImage()"></div>
+</section>

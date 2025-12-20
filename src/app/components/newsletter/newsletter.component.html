@@ -1,0 +1,26 @@
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-content">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p>Get exclusive travel deals and latest destination updates delivered to your inbox</p>
+
+      <form [formGroup]="newsletterForm" (ngSubmit)="onSubmit()" class="newsletter-form">
+        <div class="form-group">
+          <input 
+            type="email" 
+            formControlName="email"
+            placeholder="Enter your email address"
+            required>
+          <button type="submit" class="btn">Subscribe</button>
+        </div>
+        <div *ngIf="submitted && f['email'].errors" class="error">
+          Please enter a valid email address
+        </div>
+      </form>
+
+      <div *ngIf="subscriptionMessage" class="success-message">
+        {{ subscriptionMessage }}
+      </div>
+    </div>
+  </div>
+</section>

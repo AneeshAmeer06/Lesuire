@@ -1,0 +1,17 @@
+<section class="features">
+  <div class="features-container">
+    <div class="features-header">
+      <h2>Why Choose Leisure X Holidays?</h2>
+      <p>Discover what makes us the best choice for your next adventure</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" #featureCard *ngFor="let feature of features">
+        <div class="feature-icon">
+          <i [ngClass]="feature.icon"></i>
+        </div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

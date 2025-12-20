@@ -1,0 +1,16 @@
+<section id="about" class="about">
+  <div class="container">
+    <h2>About Leisure X Holidays</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>{{ aboutText1 }}</p>
+        <p>{{ aboutText2 }}</p>
+        <ul class="about-features">
+          <li *ngFor="let feature of features">
+            <i class="fas fa-check"></i> {{ feature }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

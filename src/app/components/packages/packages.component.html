@@ -1,0 +1,60 @@
+<section id="packages" class="packages">
+  <div class="packages-container">
+    <div class="packages-header">
+      <h2>Popular Tour Packages</h2>
+      <p>Explore our handpicked collection of amazing destinations and experiences</p>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="carousel-wrapper">
+      <!-- Left Arrow -->
+      <button class="carousel-arrow prev-arrow" 
+              (click)="prevSlide()"
+              [disabled]="currentSlide === 0">
+        <span>❮</span>
+      </button>
+
+      <!-- Packages Slider -->
+      <div class="packages-carousel">
+        <div class="packages-slider" [style.transform]="'translateX(-' + (currentSlide * (100 / itemsPerView)) + '%)'">
+          <div class="package-card" #packageCard *ngFor="let package of packages">
+            <div class="package-image-wrapper">
+              <img [src]="package.imageId" 
+                   [alt]="package.name"
+                   class="package-image"
+                   (error)="handleImageError($event)">
+              <div class="price-badge">{{ package.price }}</div>
+            </div>
+            
+            <div class="package-info">
+              <h3 class="package-name">{{ package.name }}</h3>
+              <p class="package-duration">
+                <i class="fas fa-clock"></i> {{ package.duration }}
+              </p>
+              <p class="package-description">{{ package.description }}</p>
+              
+              <button class="btn-enquire" (click)="scrollToContact()">
+                Enquire Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Arrow -->
+      <button class="carousel-arrow next-arrow" 
+              (click)="nextSlide()"
+              [disabled]="currentSlide === maxSlides">
+        <span>❯</span>
+      </button>
+    </div>
+
+    <!-- Carousel Indicators -->
+    <div class="carousel-indicators">
+      <span class="indicator" 
+            *ngFor="let i of [].constructor(maxSlides + 1); let idx = index"
+            [class.active]="idx === currentSlide"
+            (click)="currentSlide = idx"></span>
+    </div>
+  </div>
+</section>

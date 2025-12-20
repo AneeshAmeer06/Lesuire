@@ -1,0 +1,88 @@
+<section id="contact" class="contact">
+  <div class="container">
+    <h2>Get in Touch</h2>
+    <div class="contact-wrapper">
+      <div class="contact-form-box">
+        <h3>Send us a Message</h3>
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <input 
+              type="text" 
+              formControlName="name"
+              placeholder="Your Name"
+              required>
+            <div *ngIf="submitted && f['name'].errors" class="error">
+              Name is required
+            </div>
+          </div>
+          <div class="form-group">
+            <input 
+              type="email" 
+              formControlName="email"
+              placeholder="Your Email"
+              required>
+            <div *ngIf="submitted && f['email'].errors" class="error">
+              Valid email is required
+            </div>
+          </div>
+          <div class="form-group">
+            <input 
+              type="tel" 
+              formControlName="phone"
+              placeholder="Your Phone Number"
+              required>
+            <div *ngIf="submitted && f['phone'].errors" class="error">
+              Phone is required
+            </div>
+          </div>
+          <div class="form-group">
+            <textarea 
+              formControlName="message"
+              placeholder="Your Message"
+              rows="5"
+              required></textarea>
+            <div *ngIf="submitted && f['message'].errors" class="error">
+              Message is required (minimum 10 characters)
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-info-box">
+        <h3>Contact Information</h3>
+        
+        <div class="contact-item">
+          <h4><i class="fas fa-phone"></i> Phone</h4>
+          <p *ngFor="let phone of contactInfo.phones">
+            <a [href]="getTeleLink(phone)" class="contact-link">{{ phone }}</a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <h4><i class="fas fa-envelope"></i> Email</h4>
+          <p *ngFor="let email of contactInfo.emails">
+            <a [href]="'mailto:' + email" class="contact-link">{{ email }}</a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
+          <p>{{ contactInfo.address }}</p>
+        </div>
+
+        <div class="contact-buttons">
+          <a [href]="getWhatsAppLink()" 
+             class="btn btn-whatsapp" 
+             target="_blank">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+          <a [href]="getMailToLink()" 
+             class="btn btn-email">
+            <i class="fas fa-envelope"></i> Send Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

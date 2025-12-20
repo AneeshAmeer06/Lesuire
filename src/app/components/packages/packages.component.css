@@ -1,0 +1,450 @@
+:host {
+  display: block;
+}
+
+.packages {
+  padding: 80px 20px;
+  background: white;
+}
+
+.packages-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.packages-header {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: slideInUp 0.6s ease-out;
+}
+
+.packages-header h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+  font-weight: 900;
+}
+
+.packages-header p {
+  font-size: 1.1em;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Carousel Wrapper */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+/* Carousel Container */
+.packages-carousel {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+/* Slider Track */
+.packages-slider {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+}
+
+/* Package Card */
+.package-card {
+  flex: 0 0 calc((100% - 60px) / 3);
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInUp 0.6s ease-out;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.package-card.card-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.package-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 16px 40px rgba(102, 126, 234, 0.2);
+}
+
+.package-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.package-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.package-card:hover .package-image {
+  transform: scale(1.1);
+}
+
+/* Price Badge */
+.price-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 1.1em;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  animation: slideInLeft 0.5s ease-out;
+}
+
+/* Package Info */
+.package-info {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  height: 280px;
+}
+
+.package-name {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.package-duration {
+  color: #667eea;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.package-duration i {
+  font-size: 1.1em;
+}
+
+.package-description {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-enquire {
+  width: 100%;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.btn-enquire::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.3s ease;
+}
+
+.btn-enquire:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-enquire:hover::before {
+  left: 100%;
+}
+
+/* Carousel Arrows */
+.carousel-arrow {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+  flex-shrink: 0;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prev-arrow {
+  order: -1;
+}
+
+/* Carousel Indicators */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  width: 30px;
+  border-radius: 6px;
+}
+
+.indicator:hover {
+  background: #667eea;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .package-card {
+    flex: 0 0 calc((100% - 30px) / 2);
+  }
+
+  .packages-slider {
+    gap: 20px;
+  }
+
+  .carousel-arrow {
+    width: 45px;
+    height: 45px;
+    font-size: 1.3em;
+  }
+}
+
+@media (max-width: 768px) {
+  .packages {
+    padding: 60px 15px;
+  }
+
+  .packages-header h2 {
+    font-size: 2em;
+  }
+
+  .carousel-wrapper {
+    gap: 15px;
+  }
+
+  .package-card {
+    flex: 0 0 calc(100% - 30px);
+  }
+
+  .packages-slider {
+    gap: 15px;
+  }
+
+  .package-image-wrapper {
+    height: 200px;
+  }
+
+  .package-info {
+    padding: 20px;
+    height: auto;
+  }
+
+  .package-name {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+  }
+
+  .package-duration {
+    font-size: 0.9em;
+  }
+
+  .package-description {
+    font-size: 0.9em;
+    margin-bottom: 15px;
+  }
+
+  .price-badge {
+    padding: 8px 16px;
+    font-size: 0.95em;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1em;
+  }
+
+  .btn-enquire {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages {
+    padding: 40px 12px;
+  }
+
+  .packages-header h2 {
+    font-size: 1.6em;
+    margin-bottom: 15px;
+  }
+
+  .packages-header p {
+    font-size: 0.95em;
+  }
+
+  .carousel-wrapper {
+    gap: 10px;
+  }
+
+  .package-card {
+    flex: 0 0 100%;
+  }
+
+  .package-image-wrapper {
+    height: 180px;
+  }
+
+  .package-info {
+    padding: 15px;
+  }
+
+  .package-name {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+  }
+
+  .package-duration {
+    font-size: 0.85em;
+    margin-bottom: 10px;
+  }
+
+  .package-description {
+    font-size: 0.85em;
+    margin-bottom: 12px;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .price-badge {
+    padding: 6px 12px;
+    font-size: 0.85em;
+    top: 10px;
+    right: 10px;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1em;
+  }
+
+  .carousel-indicators {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .indicator.active {
+    width: 24px;
+  }
+
+  .btn-enquire {
+    padding: 9px 16px;
+    font-size: 0.85em;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

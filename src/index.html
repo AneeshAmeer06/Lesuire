@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Leisure X Holidays - Explore the world with amazing travel packages and destinations">
+  <meta name="keywords" content="travel, tourism, vacation, packages, holidays, tours">
+  <meta name="author" content="Leisure X Holidays">
+  
+  <title>Leisure X Holidays - Explore & Travel</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usKu8zCQixQeYn7X6tixQH41kFc4fDZlVOt3R5MwOivWIZHac/8eYTELcrgIlQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <base href="/">
+</head>
+<body>
+  <app-root></app-root>
+  
+  <!-- Loading Spinner (shown while Angular initializes) -->
+  <style>
+    app-root {
+      display: block;
+      min-height: 100vh;
+    }
+    
+    .app-loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>

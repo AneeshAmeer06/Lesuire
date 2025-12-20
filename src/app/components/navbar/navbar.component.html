@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-logo">{{ companyName }}</div>
+    
+    <!-- Desktop Menu -->
+    <ul class="navbar-menu">
+      <li *ngFor="let link of navLinks">
+        <a [href]="link.href" 
+           class="navbar-link"
+           (click)="scrollToSection(link.href)">
+          {{ link.label }}
+        </a>
+      </li>
+    </ul>
+    
+    <!-- Mobile Menu Toggle -->
+    <div class="hamburger" 
+         [ngClass]="{ active: isMobileMenuOpen }"
+         (click)="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <ul class="mobile-menu" [ngClass]="{ active: isMobileMenuOpen }">
+    <li *ngFor="let link of navLinks">
+      <a [href]="link.href" 
+         class="navbar-link"
+         (click)="scrollToSection(link.href)">
+        {{ link.label }}
+      </a>
+    </li>
+  </ul>
+</nav>
