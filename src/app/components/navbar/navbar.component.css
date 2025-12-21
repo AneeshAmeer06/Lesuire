@@ -94,10 +94,24 @@
   opacity: 0.9;
 }
 
+.navbar-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,250,0.95));
+  padding: 6px 8px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(12,20,40,0.08);
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
 .navbar-logo-img {
-  height: 48px;
+  height: 56px;
   width: auto;
   display: block;
+  object-fit: contain;
+  -webkit-filter: contrast(1.05) saturate(1.07);
+  filter: contrast(1.05) saturate(1.07);
 }
 
 /* Accessible hide but available to screen readers */
