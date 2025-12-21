@@ -15,6 +15,7 @@ export class HeroComponent {
     'assets/hero/WhatsApp%20Image%202025-12-21%20at%203.27.23%20AM.jpeg'
   ];
   currentIndex = 0;
+  previousIndex = 0;
   private slideTimer?: any;
 
   constructor() { }
@@ -30,7 +31,12 @@ export class HeroComponent {
 
   private startSlideshow(): void {
     this.slideTimer = setInterval(() => {
-      this.currentIndex = (this.currentIndex + 1) % this.images.length;
+        this.previousIndex = this.currentIndex;
+        this.currentIndex = (this.currentIndex + 1) % this.images.length;
+        // Clear previousIndex after animation duration to remove .previous class
+        setTimeout(() => {
+          this.previousIndex = this.currentIndex;
+        }, 1100); // match CSS animation duration
     }, 5000);
   }
 
