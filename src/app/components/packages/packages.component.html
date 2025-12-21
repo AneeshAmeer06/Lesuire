@@ -16,7 +16,7 @@
 
       <!-- Packages Slider -->
       <div class="packages-carousel">
-        <div class="packages-slider" [style.transform]="'translateX(-' + (currentSlide * (100 / itemsPerView)) + '%)'">
+        <div #packagesSlider class="packages-slider" [style.transform]="getTransformValue()">
           <div class="package-card" #packageCard *ngFor="let package of packages">
             <div class="package-image-wrapper">
               <img [src]="package.imageId" 

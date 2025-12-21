@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChildren, ViewChild, QueryList, ElementRef } from '@angular/core';
 import { TourService, Package } from '../../services/tour.service';
 
 @Component({
@@ -8,6 +8,7 @@ import { TourService, Package } from '../../services/tour.service';
 })
 export class PackagesComponent implements OnInit {
   @ViewChildren('packageCard') packageCards!: QueryList<ElementRef>;
+  @ViewChild('packagesSlider', { read: ElementRef }) packagesSlider!: ElementRef;
   packages: Package[] = [];
   currentSlide = 0;
   itemsPerView = 3;
@@ -76,8 +77,19 @@ export class PackagesComponent implements OnInit {
   }
 
   getTransformValue(): string {
-    const cardWidth = 100 / this.itemsPerView;
-    return `translateX(-${this.currentSlide * cardWidth}%)`;
+    try {
+      const firstCard = this.packageCards && this.packageCards.first ? this.packageCards.first.nativeElement as HTMLElement : null;
+      const sliderEl = this.packagesSlider ? this.packagesSlider.nativeElement as HTMLElement : null;
+      if (!firstCard || !sliderEl) return 'translateX(0)';
+      const cardWidth = firstCard.offsetWidth;
+      const style = window.getComputedStyle(sliderEl);
+      const gapValue = style.getPropertyValue('gap') || style.getPropertyValue('column-gap') || '0px';
+      const gap = parseFloat(gapValue) || 0;
+      const shift = (cardWidth + gap) * this.currentSlide;
+      return `translateX(-${shift}px)`;
+    } catch (e) {
+      return 'translateX(0)';
+    }
   }
 
   scrollToContact(): void {
