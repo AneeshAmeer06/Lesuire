@@ -9,8 +9,7 @@
     <div class="gallery-grid">
       <div class="gallery-item" #galleryItem
            *ngFor="let item of galleryItems; let i = index"
-           (mouseenter)="openImageOnHover(item, i)"
-           (mouseleave)="closeImageOnLeave()"
+           (click)="openImageOnHover(item, i)"
            role="button"
            tabindex="0">
         <img [src]="item.imageId" 
@@ -20,7 +19,7 @@
         <div class="gallery-overlay">
           <div class="overlay-content">
             <span class="zoom-icon">👁️</span>
-            <p>Hover to View</p>
+            <p>Click to View</p>
           </div>
         </div>
       </div>

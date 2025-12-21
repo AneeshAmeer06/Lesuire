@@ -13,9 +13,9 @@
 }
 
 .navbar-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+  max-width: 100%;
+  margin: 0 50px 0 30px;
+  padding: 0px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -245,9 +245,6 @@
     display: flex;
   }
 
-  .navbar-container {
-    padding: 0 15px;
-  }
 
   .navbar-logo {
     font-size: 1.4em;
