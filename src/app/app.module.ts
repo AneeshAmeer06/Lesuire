@@ -17,6 +17,18 @@ import { AboutComponent } from './components/about/about.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { NewsletterComponent } from './components/newsletter/newsletter.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { ServicesComponent } from './components/services/services.component';
+
+// New page components
+import { AboutPageComponent } from './pages/about/about.component';
+import { GalleryPageComponent } from './pages/gallery/gallery.component';
+import { PackagesPageComponent } from './pages/packages/packages.component';
+import { ContactPageComponent } from './pages/contact/contact.component';
+import { HomePageComponent } from './pages/home/home.component';
+
+// Utility components
+import { LoaderComponent } from './components/loader/loader.component';
+import { ChatbotComponent } from './components/chatbot/chatbot.component';
 
 // Services
 import { TourService } from './services/tour.service';
@@ -33,7 +45,15 @@ import { ContactService } from './services/contact.service';
     AboutComponent,
     ContactComponent,
     NewsletterComponent,
-    FooterComponent
+    FooterComponent,
+    ServicesComponent,
+    AboutPageComponent,
+    GalleryPageComponent,
+    PackagesPageComponent,
+    ContactPageComponent,
+    HomePageComponent,
+    LoaderComponent,
+    ChatbotComponent
   ],
   imports: [
     BrowserModule,

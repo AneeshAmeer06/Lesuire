@@ -1,0 +1,27 @@
+<section class="gallery-page">
+  <h1>Travel Gallery</h1>
+  <p>Explore breathtaking destinations and memorable moments from our clients’ journeys.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item" *ngFor="let item of galleryItems; let i = index"
+         (click)="openImageOnHover(item, i)"
+         role="button"
+         tabindex="0">
+      <img [src]="item.imageId" [alt]="item.alt" (error)="handleImageError($event)">
+      <div class="gallery-overlay">
+        <p>Click to View</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" *ngIf="selectedItem">
+    <button class="lightbox-close" (click)="closeImage()">✕</button>
+    <div class="lightbox-container">
+      <img [src]="selectedItem.imageId" [alt]="selectedItem.alt" (error)="handleImageError($event)">
+    </div>
+    <button class="lightbox-arrow prev-arrow" (click)="prevImage()" [disabled]="selectedIndex === 0">❮</button>
+    <button class="lightbox-arrow next-arrow" (click)="nextImage()" [disabled]="selectedIndex === galleryItems.length - 1">❯</button>
+    <div class="lightbox-counter">{{ selectedIndex + 1 }} / {{ galleryItems.length }}</div>
+  </div>
+  <div class="lightbox-backdrop" *ngIf="selectedItem" (click)="closeImage()"></div>
+</section>

@@ -1,0 +1,111 @@
+<section class="contact-page">
+  <div class="contact-header">
+    <h1>Get In Touch</h1>
+    <p class="main-description">At Leisure X Holidays, we believe that great travel experiences begin with great communication. Our dedicated team is always ready to answer your questions, help you plan your dream vacation, and provide support throughout your journey.</p>
+  </div>
+
+  <!-- Quick Contact Cards -->
+  <div class="contact-cards">
+    <!-- Email Card -->
+    <div class="contact-card">
+      <div class="card-icon email-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      </div>
+      <h3>Email Us</h3>
+      <p class="card-description">Send us an email and we'll respond within 24 hours</p>
+      <a [href]="getMailToLink()" class="contact-link">
+        <span>{{ contactInfo.emails[0] }}</span>
+      </a>
+    </div>
+
+    <!-- Phone 1 Card -->
+    <div class="contact-card">
+      <div class="card-icon phone-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </div>
+      <h3>Call Us - Primary</h3>
+      <p class="card-description">Speak with our travel experts directly</p>
+      <a [href]="getTeleLink(contactInfo.phones[0])" class="contact-link">
+        <span>{{ contactInfo.phones[0] }}</span>
+      </a>
+    </div>
+
+    <!-- Phone 2 Card -->
+    <div class="contact-card">
+      <div class="card-icon phone-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </div>
+      <h3>Call Us - Secondary</h3>
+      <p class="card-description">Alternative contact number</p>
+      <a [href]="getTeleLink(contactInfo.phones[1])" class="contact-link">
+        <span>{{ contactInfo.phones[1] }}</span>
+      </a>
+    </div>
+
+    <!-- WhatsApp Card -->
+    <div class="contact-card">
+      <div class="card-icon whatsapp-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </div>
+      <h3>WhatsApp Us</h3>
+      <p class="card-description">Quick messaging for instant support</p>
+      <a [href]="getWhatsAppLink()" target="_blank" rel="noopener" class="contact-link">
+        <span>{{ contactInfo.whatsappNumber }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Additional Info Section -->
+  <div class="additional-info">
+    <div class="info-section">
+      <h2>Our Address</h2>
+      <p>{{ contactInfo.address }}</p>
+      <div class="map-placeholder">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3926.4599589762986!2d76.3800808!3d10.0134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sLeisure%20X%20Holidays%2C%20Upper%20Crest%2C%20Infopark%20Rd%2C%20Kakkanad%2C%20Kochi%2C%20Kerala%20682030!2s10.0134%2C76.3801!5e0!3m2!1sen!2sin!4v1703327400000" width="100%" height="300" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2>Office Hours</h2>
+      <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM</p>
+      <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM</p>
+      <p><strong>Sunday:</strong> Closed</p>
+      <p class="office-note">We're available to assist you with your travel plans during our office hours. For emergencies or quick inquiries, feel free to reach out anytime via WhatsApp or call our primary number.</p>
+    </div>
+  </div>
+
+  <!-- Why Contact Us Section -->
+  <div class="why-contact">
+    <h2>Why Contact Us?</h2>
+    <ul class="benefits-list">
+      <li><strong>Expert Advice:</strong> Our travel consultants have years of experience in crafting perfect itineraries</li>
+      <li><strong>Customized Packages:</strong> We tailor packages to fit your budget and preferences</li>
+      <li><strong>24/7 Support:</strong> We're here for you before, during, and after your trip</li>
+      <li><strong>Best Prices:</strong> Competitive pricing with exclusive deals for our valued customers</li>
+      <li><strong>Hassle-Free Booking:</strong> Simple booking process with secure payment options</li>
+      <li><strong>Travel Insurance:</strong> Comprehensive travel insurance to protect your journey</li>
+    </ul>
+  </div>
+
+  <!-- Social Media -->
+  <div class="social-section" *ngIf="contactInfo.instagram">
+    <h2>Follow Us</h2>
+    <div class="social-links">
+      <a [href]="getInstagramLink()" target="_blank" rel="noopener" class="social-link instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm5-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+        </svg>
+        <span>{{ contactInfo.instagram }}</span>
+      </a>
+    </div>
+  </div>
+</section>

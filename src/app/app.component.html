@@ -1,9 +1,5 @@
+<app-loader [isLoading]="(isLoading$ | async) ?? false"></app-loader>
 <app-navbar></app-navbar>
-<app-hero></app-hero>
-<app-features></app-features>
-<app-packages></app-packages>
-<app-gallery></app-gallery>
-<app-about></app-about>
-<app-contact></app-contact>
-<app-newsletter></app-newsletter>
+<router-outlet></router-outlet>
 <app-footer></app-footer>
+<app-chatbot></app-chatbot>

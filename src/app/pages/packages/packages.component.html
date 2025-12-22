@@ -1,0 +1,14 @@
+<section class="packages-page">
+  <h1>Our Travel Packages</h1>
+  <p>Choose from a variety of curated packages designed for every traveler.</p>
+  <div class="package-list">
+    <div class="package-item" *ngFor="let pkg of packages">
+      <img [src]="pkg.imageId" [alt]="pkg.name" (error)="handleImageError($event)" class="package-image">
+      <h2>{{ pkg.name }}</h2>
+      <p class="duration"><strong>Duration:</strong> {{ pkg.duration }}</p>
+      <p>{{ pkg.description }}</p>
+      <span class="price">{{ pkg.price }}</span>
+      <button class="btn btn-primary">Book Now</button>
+    </div>
+  </div>
+</section>

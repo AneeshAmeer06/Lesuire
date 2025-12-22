@@ -1,0 +1,120 @@
+<div class="about-page-wrapper">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge">ABOUT LEISURE X HOLIDAYS</span>
+      <h1>Your Journey, Our Passion</h1>
+      <p class="hero-subtitle">Crafting Unforgettable Travel Experiences Since 2015</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="about-main">
+    <!-- Introduction Section -->
+    <section class="intro-section">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <h2>Who We Are</h2>
+          <p>{{ aboutText1 }}</p>
+          <p>{{ aboutText2 }}</p>
+        </div>
+        <div class="intro-highlight">
+          <div class="highlight-box">
+            <div class="highlight-stat">
+              <div class="stat-number">10+</div>
+              <div class="stat-text">Years of Experience</div>
+            </div>
+            <div class="highlight-stat">
+              <div class="stat-number">50K+</div>
+              <div class="stat-text">Happy Travelers</div>
+            </div>
+            <div class="highlight-stat">
+              <div class="stat-number">100+</div>
+              <div class="stat-text">Destinations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card" *ngFor="let value of values">
+          <div class="value-icon">{{ value.icon }}</div>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+      <h2 class="section-title">Our Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let milestone of milestones; let last = last">
+          <div class="timeline-marker">{{ milestone.year }}</div>
+          <div class="timeline-content">
+            <h3>{{ milestone.event }}</h3>
+            <p>{{ milestone.description }}</p>
+          </div>
+          <div class="timeline-line" *ngIf="!last"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="team-intro">Our dedicated team of travel experts is committed to making your journey unforgettable. With combined decades of experience, we bring passion and expertise to every booking.</p>
+      <div class="team-grid">
+        <div class="team-card" *ngFor="let member of teamMembers">
+          <div class="team-avatar">{{ member.icon }}</div>
+          <h3>{{ member.name }}</h3>
+          <p class="team-position">{{ member.position }}</p>
+          <p class="team-experience">{{ member.experience }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" *ngFor="let testimonial of testimonials">
+          <div class="rating">
+            <span class="star" *ngFor="let i of [1,2,3,4,5]">★</span>
+          </div>
+          <p class="testimonial-text">"{{ testimonial.text }}"</p>
+          <div class="testimonial-author">
+            <strong>{{ testimonial.name }}</strong>
+            <span class="location">{{ testimonial.location }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2>Ready to Start Your Adventure?</h2>
+      <p>Let us help you create memories that will last a lifetime</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" routerLink="/packages">Explore Packages</button>
+        <button class="btn btn-secondary" routerLink="/contact">Get In Touch</button>
+      </div>
+    </section>
+  </main>
+</div>

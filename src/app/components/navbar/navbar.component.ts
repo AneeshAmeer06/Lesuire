@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -11,14 +12,14 @@ export class NavbarComponent implements OnInit {
   tagline = 'Discover Your Next Adventure';
 
   navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Packages', href: '#packages' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Home', path: '/' },
+    { label: 'Packages', path: '/packages' },
+    { label: 'Gallery', path: '/gallery' },
+    { label: 'About Us', path: '/about' },
+    { label: 'Contact', path: '/contact' }
   ];
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void { }
 
@@ -30,8 +31,8 @@ export class NavbarComponent implements OnInit {
     this.isMobileMenuOpen = false;
   }
 
-  scrollToSection(href: string): void {
+  navigate(path: string): void {
+    this.router.navigate([path]);
     this.closeMobileMenu();
-    // Smooth scroll will be handled by browser default
   }
 }

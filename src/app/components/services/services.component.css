@@ -1,0 +1,13 @@
+.services-detail {
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  max-width: 900px;
+  margin: 2rem auto;
+}
+.services-detail h2 {
+  color: var(--primary-color, #21b573);
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}

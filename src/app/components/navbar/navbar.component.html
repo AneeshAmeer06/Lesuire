@@ -1,7 +1,7 @@
 <nav class="navbar">
   <div class="navbar-container">
     <div class="navbar-logo-container">
-      <a class="navbar-brand" aria-label="Home" href="/">
+      <a class="navbar-brand" aria-label="Home" (click)="navigate('/')">
         <span class="navbar-logo-wrap">
           <img src="assets/logo/ChatGPT Image Dec 21, 2025, 10_20_24 PM.png" onerror="this.onerror=null;this.src='assets/logo.png'" alt="{{ companyName }}" class="navbar-logo-img" />
         </span>
@@ -11,9 +11,10 @@
     <!-- Desktop Menu -->
     <ul class="navbar-menu">
       <li *ngFor="let link of navLinks">
-        <a [href]="link.href" 
+        <a [routerLink]="link.path" 
            class="navbar-link"
-           (click)="scrollToSection(link.href)">
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
           {{ link.label }}
         </a>
       </li>
@@ -32,9 +33,11 @@
   <!-- Mobile Menu -->
   <ul class="mobile-menu" [ngClass]="{ active: isMobileMenuOpen }">
     <li *ngFor="let link of navLinks">
-      <a [href]="link.href" 
+      <a [routerLink]="link.path" 
          class="navbar-link"
-         (click)="scrollToSection(link.href)">
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMobileMenu()">
         {{ link.label }}
       </a>
     </li>

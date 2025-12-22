@@ -1,0 +1,4 @@
+/* Home page layout styles */
+:host {
+  display: block;
+}

@@ -1,0 +1,35 @@
+<div class="chatbot-container">
+  <!-- Floating Chat Icon -->
+  <button class="chat-icon" (click)="toggleChat()" aria-label="Chat with us">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" *ngIf="isChatOpen" [@slideIn]>
+    <div class="chat-header">
+      <h3>Leisure X Holidays</h3>
+      <button class="close-btn" (click)="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-messages">
+      <div *ngFor="let message of messages" [ngClass]="'message ' + message.sender">
+        <p>{{ message.text }}</p>
+      </div>
+    </div>
+
+    <div class="chat-input-container">
+      <input 
+        type="text" 
+        [(ngModel)]="userInput"
+        (keypress)="handleKeyPress($event)"
+        placeholder="Type your message..."
+        class="chat-input">
+      <button (click)="sendMessage()" class="send-btn">Send</button>
+    </div>
+  </div>
+
+  <!-- Chat Backdrop -->
+  <div class="chat-backdrop" *ngIf="isChatOpen" (click)="toggleChat()"></div>
+</div>
