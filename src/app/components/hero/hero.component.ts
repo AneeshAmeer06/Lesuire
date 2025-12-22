@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
@@ -18,7 +19,7 @@ export class HeroComponent {
   previousIndex = 0;
   private slideTimer?: any;
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     // start automatic slideshow
@@ -50,5 +51,9 @@ export class HeroComponent {
   scrollToPackages(): void {
     const element = document.querySelector('#packages');
     element?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  navigateToContact(): void {
+    this.router.navigate(['/contact']);
   }
 }
