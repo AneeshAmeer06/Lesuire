@@ -1,0 +1,109 @@
+<div class="services-wrapper">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-badge">OUR SERVICES</span>
+      <h1>Everything for Your Perfect Journey</h1>
+      <p class="hero-subtitle">Complete travel solutions from visa to destination management</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="services-main">
+    <!-- Domestic Destinations Section -->
+    <section class="destinations-section domestic-section" id="domestic-section">
+      <h2 class="section-title">Domestic Destinations</h2>
+      <p class="destinations-intro">Explore the beauty and diversity of India with our curated domestic travel packages</p>
+      <div class="destinations-grid domestic-grid">
+        <div class="destination-card domestic-card" *ngFor="let destination of domesticDestinations">
+          <div class="card-header">
+            <div class="destination-emoji">{{ destination.emoji }}</div>
+            <h3>{{ destination.name }}</h3>
+          </div>
+          <p>{{ destination.description }}</p>
+          <button class="explore-btn domestic-btn">Explore</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Destinations Section -->
+    <section class="destinations-section international-section" id="international-section">
+      <h2 class="section-title">International Destinations</h2>
+      <p class="destinations-intro">Discover amazing places around the world with our international tour packages</p>
+      <div class="destinations-grid international-grid">
+        <div class="destination-card international-card" *ngFor="let destination of internationalDestinations">
+          <div class="card-header">
+            <div class="destination-flag">{{ destination.flag }}</div>
+            <h3>{{ destination.name }}</h3>
+          </div>
+          <p>{{ destination.description }}</p>
+          <button class="explore-btn international-btn">Explore</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section class="services-grid-section" id="services-section">
+      <h2 class="section-title">Our Comprehensive Services</h2>
+      <div class="services-grid">
+        <div class="service-card" 
+             *ngFor="let service of services; let i = index"
+             [id]="'service-' + sanitizeTitle(service.title)">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3>{{ service.title }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+          <div class="service-features">
+            <span class="feature-tag" *ngFor="let detail of service.details">{{ detail }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Our Services -->
+    <section class="why-choose-section">
+      <h2 class="section-title">Why Choose Our Services</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>One-Stop Solution</h3>
+          <p>All your travel needs under one roof - from visa to accommodation</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>Expert Team</h3>
+          <p>Experienced professionals dedicated to your satisfaction</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>Best Prices</h3>
+          <p>Competitive rates with no hidden charges</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support throughout your journey</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>Customization</h3>
+          <p>Tailor-made packages according to your preferences</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✓</div>
+          <h3>Safety First</h3>
+          <p>Travel insurance and secure booking guarantees</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2>Ready to Plan Your Adventure?</h2>
+      <p>Contact us today and let our experts create the perfect itinerary for you</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" routerLink="/contact">Get In Touch</button>
+        <button class="btn btn-secondary" routerLink="/about">Learn More About Us</button>
+      </div>
+    </section>
+  </main>
+</div>

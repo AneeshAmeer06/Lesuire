@@ -5,28 +5,48 @@
       <p>Explore stunning moments from our adventures around the world</p>
     </div>
 
-    <!-- Gallery Grid -->
-    <div class="gallery-grid">
-      <div class="gallery-item" #galleryItem
-           *ngFor="let item of galleryItems; let i = index"
-           (click)="openImageOnHover(item, i)"
-           role="button"
-           tabindex="0">
-        <img [src]="item.imageId" 
-             [alt]="item.alt"
-             class="gallery-image"
-             (error)="handleImageError($event)">
-        <div class="gallery-overlay">
-          <div class="overlay-content">
-            <span class="zoom-icon">👁️</span>
-            <p>Click to View</p>
+    <!-- Gallery Carousel -->
+    <div class="carousel-wrapper">
+      <!-- Left Arrow -->
+      <button class="carousel-arrow prev-arrow" 
+              (click)="prevSlide()"
+              [disabled]="currentSlide === 0">
+        <span>❮</span>
+      </button>
+
+      <!-- Gallery Carousel -->
+      <div class="gallery-carousel">
+        <div class="gallery-slider" [style.transform]="getCarouselTransform()">
+          <div class="gallery-item" #galleryItem
+               *ngFor="let item of carouselGalleryItems"
+               (click)="openImageOnHover(item, galleryItems.indexOf(item))"
+               role="button"
+               tabindex="0">
+            <img [src]="item.imageId" 
+                 [alt]="item.alt"
+                 class="gallery-image"
+                 (error)="handleImageError($event)">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <span class="zoom-icon">👁️</span>
+                <p>Click to View</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Right Arrow -->
+      <button class="carousel-arrow next-arrow" 
+              (click)="nextSlide()"
+              [disabled]="currentSlide === maxSlides">
+        <span>❯</span>
+      </button>
     </div>
   </div>
+  
   <div style="margin: 2rem 0; text-align:center;">
-    <button class="btn btn-secondary" routerLink="/gallery">View More</button>
+    <button class="btn btn-secondary" routerLink="/gallery">View All Gallery</button>
   </div>
 
   <!-- Modern Lightbox Modal -->

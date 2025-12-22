@@ -4,7 +4,7 @@
 
 /* Hero Section */
 .hero-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: url('/assets/hero/WhatsApp Image 2025-12-21 at 3.46.00 AM (3).jpeg') center/cover no-repeat;
   color: white;
   padding: 100px 20px;
   text-align: center;
@@ -29,6 +29,9 @@
   max-width: 800px;
   margin: 0 auto;
   animation: slideInDown 0.6s ease-out;
+  padding: 2.2rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(164, 161, 161, 0.28);
 }
 
 .hero-badge {
@@ -48,13 +51,30 @@
   font-weight: 800;
   margin: 20px 0 15px 0;
   letter-spacing: -1px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .hero-subtitle {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 300;
   opacity: 0.95;
   margin: 0;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+
+.hero-subtitle::before {
+  content: '"';
+  margin-right: 5px;
+}
+
+.hero-subtitle::after {
+  content: '"';
+  margin-left: 5px;
 }
 
 /* Main Content */

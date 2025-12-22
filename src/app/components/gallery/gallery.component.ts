@@ -13,13 +13,71 @@ export class GalleryComponent implements OnInit {
   selectedIndex: number = -1;
   hoverTimeout: any;
 
+  // Carousel properties
+  currentSlide: number = 0;
+  carouselGalleryItems: GalleryItem[] = [];
+  itemsPerView: number = 4;
+  maxSlides: number = 0;
+  isAnimating: boolean = false;
+
   constructor(private tourService: TourService) { }
 
   ngOnInit(): void {
     this.tourService.getGallery().subscribe(items => {
       this.galleryItems = items;
+      this.carouselGalleryItems = items;
+      this.calculateMaxSlides();
+      this.updateItemsPerView();
       setTimeout(() => this.observeGalleryItems(), 100);
     });
+    
+    // Update carousel on window resize
+    window.addEventListener('resize', () => {
+      this.updateItemsPerView();
+      this.calculateMaxSlides();
+    });
+  }
+
+  updateItemsPerView(): void {
+    const width = window.innerWidth;
+    if (width <= 480) {
+      this.itemsPerView = 1; // Mobile: 1 item
+    } else if (width <= 600) {
+      this.itemsPerView = 2; // Small tablet: 2 items
+    } else if (width <= 768) {
+      this.itemsPerView = 3; // Tablet: 3 items
+    } else {
+      this.itemsPerView = 4; // Desktop: 4 items
+    }
+  }
+
+  calculateMaxSlides(): void {
+    this.maxSlides = Math.max(0, this.carouselGalleryItems.length - this.itemsPerView);
+  }
+
+  getCarouselTransform(): string {
+    const offset = this.currentSlide * (100 / this.itemsPerView);
+    return `translateX(-${offset}%)`;
+  }
+
+  nextSlide(): void {
+    if (this.currentSlide < this.maxSlides && !this.isAnimating) {
+      this.isAnimating = true;
+      this.currentSlide++;
+      setTimeout(() => {
+        this.isAnimating = false;
+      }, 500);
+    }
+  }
+
+  prevSlide(): void {
+    if (this.currentSlide > 0 && !this.isAnimating) {
+      this.isAnimating = true;
+      this.currentSlide--;
+      setTimeout(() => {
+        this.isAnimating = false;
+      }, 500);
+    }
   }
 
   observeGalleryItems(): void {
@@ -47,8 +105,6 @@ export class GalleryComponent implements OnInit {
   openImageOnHover(item: GalleryItem, index: number): void {
     // Clear any pending timeout
     clearTimeout(this.hoverTimeout);
-    
-    // Open image after 300ms delay on hover
     this.hoverTimeout = setTimeout(() => {
       this.selectedItem = item;
       this.selectedIndex = index;
@@ -102,8 +158,10 @@ export class GalleryComponent implements OnInit {
   }
 
   handleImageError(event: any): void {
-    // Placeholder image when original fails to load
-    const placeholderImage = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="600"%3E%3Crect fill="%23e0e0e0" width="600" height="600"/%3E%3Ctext x="50%25" y="50%25" font-family="Arial" font-size="24" fill="%23666" text-anchor="middle" dy=".3em"%3EImage Not Available%3C/text%3E%3C/svg%3E';
-    event.target.src = placeholderImage;
+    // Use a simple gray background instead of placeholder service
+    event.target.style.backgroundColor = '#e0e0e0';
+    event.target.style.backgroundImage = 'linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%, #ddd), linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%, #ddd)';
+    event.target.style.backgroundSize = '20px 20px';
+    event.target.style.backgroundPosition = '0 0, 10px 10px';
   }
 }

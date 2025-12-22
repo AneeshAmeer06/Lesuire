@@ -1,0 +1,24 @@
+<section class="services-grid-section">
+  <div class="services-container">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Comprehensive travel solutions for all your needs</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" 
+           *ngFor="let service of services"
+           [style.--card-color]="service.color"
+           [style.cursor]="'pointer'"
+           (click)="service.isDestination ? navigateToDestinations(service.type) : (service.serviceId && navigateToService(service.serviceId))">
+        <div class="service-icon">{{ service.icon }}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </div>
+    </div>
+
+    <div class="view-all-btn-container">
+      <button class="btn-view-all" (click)="viewAllServices()">View All Services & Destinations</button>
+    </div>
+  </div>
+</section>

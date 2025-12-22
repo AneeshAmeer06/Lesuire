@@ -13,7 +13,7 @@ export class NavbarComponent implements OnInit {
 
   navLinks = [
     { label: 'Home', path: '/' },
-    { label: 'Packages', path: '/packages' },
+    { label: 'Services', path: '/services' },
     { label: 'Gallery', path: '/gallery' },
     { label: 'About Us', path: '/about' },
     { label: 'Contact', path: '/contact' }

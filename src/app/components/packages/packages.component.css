@@ -33,8 +33,28 @@
   font-size: 1.1em;
   color: #666;
   max-width: 600px;
-  margin: 0 auto;
+  margin: 0 auto 25px;
   line-height: 1.8;
+}
+
+.btn-view-all {
+  padding: 12px 35px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.btn-view-all:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
 }
 
 /* Carousel Wrapper */

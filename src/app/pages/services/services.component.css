@@ -1,0 +1,700 @@
+.services-wrapper {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+  background: url('/assets/hero/WhatsApp Image 2025-12-21 at 3.45.39 AM (1).jpeg') center/cover no-repeat;
+  color: white;
+  padding: 120px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: slideInDown 0.6s ease-out;
+  padding: 2.2rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(164, 161, 161, 0.28);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 10px 25px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  text-transform: uppercase;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 20px 0 15px 0;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  opacity: 0.95;
+  margin: 0;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+
+.hero-subtitle::before {
+  content: '"';
+  margin-right: 5px;
+}
+
+.hero-subtitle::after {
+  content: '"';
+  margin-left: 5px;
+}
+
+/* Main Content */
+.services-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 70px;
+  color: #2d3561;
+  position: relative;
+  padding-bottom: 25px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+}
+
+/* Services Grid Section */
+.services-grid-section {
+  margin-bottom: 120px;
+  animation: fadeInUp 0.6s ease-out 0.4s backwards;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.service-card {
+  background: white;
+  padding: 45px 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 60px rgba(102, 126, 234, 0.25);
+  border-color: #667eea;
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2d3561;
+}
+
+.service-description {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.service-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feature-tag {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f0f8 100%);
+  color: #667eea;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #e8ebff;
+}
+
+/* Destinations Section */
+.destinations-section {
+  margin-bottom: 120px;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.domestic-section {
+  animation-delay: 0.2s;
+}
+
+.international-section {
+  animation-delay: 0.3s;
+}
+
+.destinations-intro {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+
+.destinations-grid {
+  display: grid;
+  gap: 30px;
+}
+
+.domestic-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.international-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Destination Cards - Domestic Style */
+.destination-card {
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-card .card-header {
+  margin-bottom: 15px;
+}
+
+.domestic-card {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f1ff 100%);
+  padding: 30px 20px;
+  border: 2px solid #d0e3ff;
+}
+
+.domestic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(25, 103, 210, 0.2);
+  border-color: #1967d2;
+  background: linear-gradient(135deg, #e8f1ff 0%, #d0e3ff 100%);
+}
+
+.domestic-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1967d2;
+  margin-bottom: 8px;
+}
+
+.domestic-card p {
+  color: #0d47a1;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.domestic-btn {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #1967d2 0%, #1565c0 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.domestic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(25, 103, 210, 0.3);
+}
+
+/* Destination Cards - International Style */
+.international-card {
+  background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+  padding: 35px 25px;
+  border: 2px solid #ffc266;
+}
+
+.international-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 50px rgba(255, 152, 0, 0.25);
+  border-color: #ff9800;
+  background: linear-gradient(135deg, #ffe8cc 0%, #ffc266 100%);
+}
+
+.international-card h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+.international-card p {
+  color: #e65100;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+
+.international-btn {
+  padding: 11px 30px;
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.international-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+}
+
+.destination-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.destination-flag {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.destination-card {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.destination-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+  border-color: #667eea;
+}
+
+.destination-emoji,
+.destination-flag {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.destination-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2d3561;
+}
+
+.destination-card p {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.explore-btn {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* Why Choose Section */
+.why-choose-section {
+  margin-bottom: 100px;
+  animation: fadeInUp 0.6s ease-out 0.4s backwards;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.benefit-card {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f0f8 100%);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 2px solid #e8ebff;
+  transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: transparent;
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+  transform: translateY(-5px);
+}
+
+.benefit-icon {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 15px;
+  display: block;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.benefit-card:hover .benefit-icon {
+  color: white;
+}
+
+.benefit-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #2d3561;
+  transition: color 0.3s ease;
+}
+
+.benefit-card:hover h3 {
+  color: white;
+}
+
+.benefit-card p {
+  color: #666;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.benefit-card:hover p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 80px 40px;
+  border-radius: 20px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out 0.5s backwards;
+}
+
+.cta-section h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #667eea;
+  transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 20px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .services-main {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 50px;
+  }
+
+  .services-grid {
+    gap: 30px;
+  }
+
+  .service-card {
+    padding: 30px 25px;
+  }
+
+  .service-icon {
+    font-size: 3rem;
+  }
+
+  .domestic-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .international-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .destination-emoji,
+  .destination-flag {
+    font-size: 2.8rem;
+  }
+
+  .benefits-grid {
+    gap: 30px;
+  }
+
+  .cta-section {
+    padding: 60px 20px;
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 40px 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .services-main {
+    padding: 40px 15px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 35px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card {
+    padding: 25px 20px;
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .domestic-grid,
+  .international-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .destination-emoji,
+  .destination-flag {
+    font-size: 2.5rem;
+  }
+
+  .destination-card {
+    padding: 25px 15px;
+  }
+
+  .destination-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .benefit-card {
+    padding: 30px 20px;
+  }
+
+  .cta-section {
+    padding: 40px 15px;
+  }
+
+  .cta-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
